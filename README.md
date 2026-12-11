@@ -14,8 +14,15 @@
 
 <br>
 
-<a href="https://github.com/PramudithaN/git-tulkun">
-  <img src="https://raw.githubusercontent.com/prynaaa/prynaaa/output/tulkun/tulkun.gif" alt="git-tulkun swimming">
-</a>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)"
+            srcset="https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_USERNAME/main/worldmap/worldmap-dark.svg">
+    <source media="(prefers-color-scheme: light)"
+            srcset="https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_USERNAME/main/worldmap/worldmap-light.svg">
+    <img src="https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_USERNAME/main/worldmap/worldmap-dark.svg"
+         width="571" alt="My rolling contribution world map">
+  </picture>
+</p>
 
 </div>

@@ -1,0 +1,34 @@
+name: Update Worldmap
+
+on:
+  schedule:
+    - cron: "10 0 * * *" # Daily, shortly after 00:00 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "worldmap/**"
+
+permissions:
+  contents: write
+
+jobs:
+  worldmap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: YOUR_USERNAME/git-worldmap@v1
+        with:
+          theme: both # dark | light | both
+          # token: ${{ secrets.GH_STATS_TOKEN }} # optional, includes private contributions
+      - name: Commit worldmap
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add worldmap
+          if git diff --cached --quiet; then
+            echo "No worldmap changes to commit."
+          else
+            git commit -m "chore: update worldmap"
+            git push
+          fi
