@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: YOUR_USERNAME/git-worldmap@v1
+      - uses: <my-github-username>/git-worldmap@<tag>
         with:
           theme: both # dark | light | both
           # token: ${{ secrets.GH_STATS_TOKEN }} # optional, includes private contributions
