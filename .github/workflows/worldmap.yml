@@ -2,7 +2,7 @@ name: Update Worldmap
 
 on:
   schedule:
-    - cron: "10 0 * * *" # Daily, shortly after 00:00 UTC
+    - cron: "10 0 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -16,11 +16,11 @@ jobs:
   worldmap:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: ./
+      - uses: actions/checkout@v5
+      - uses: prynaaa/git-worldmap@main
         with:
-          theme: both # dark | light | both
-          # token: ${{ secrets.GH_STATS_TOKEN }} # optional, includes private contributions
+          theme: both
+          # token: ${{ secrets.GH_STATS_TOKEN }}
       - name: Commit worldmap
         run: |
           git config user.name "github-actions[bot]"
